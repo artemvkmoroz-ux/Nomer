@@ -9,8 +9,20 @@
 <link rel="icon" type="image/png" sizes="512x512" href="./icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Orbitron:wght@700;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+
 <style>
+/* ============================================================
+   ЛОКАЛЬНЫЙ ШРИФТ НОМЕРА: P/RoadNumbers.otf
+   ============================================================ */
+@font-face {
+    font-family: 'RoadNumbers';
+    src: url('./P/RoadNumbers.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* ============================================================
    БАЗОВЫЕ СТИЛИ И ТЕМЫ
    ============================================================ */
@@ -36,24 +48,96 @@ body.theme-light { --bg-main: #f0f4f8; --bg-gradient: linear-gradient(135deg, #e
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', -apple-system, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; width: 100%; overflow: hidden; background: #000; color: var(--text-main); }
-#app { width: 100vw; height: 100dvh; height: 100vh; position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-gradient); margin: 0 auto; transition: background 0.3s; }
+#app { width: 100vw; height: 100dvh; height: 100vh; position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-gradient); margin: 0 auto; transition: background 0.3s; z-index: 2; }
 @media (min-width: 431px) { body { display: flex; justify-content: center; align-items: center; } #app { max-width: 430px; height: 90vh; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.1); } }
+
+/* ============================================================
+   ФОН: СНЕГОПАД
+   ============================================================ */
+#snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+/* ============================================================
+   СНЕЖНЫЕ ШАПКИ
+   ============================================================ */
+.snowcap { position: relative; }
+.snowcap::before {
+    content: '';
+    position: absolute;
+    top: -5px; left: -3%;
+    width: 106%;
+    height: 14px;
+    background: #ffffff;
+    border-radius: 50% 50% 40% 40% / 100% 100% 30% 30%;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.25), inset 0 -3px 4px rgba(180,200,230,0.6);
+    z-index: 5;
+    pointer-events: none;
+}
+.snowcap::after {
+    content: '';
+    position: absolute;
+    top: -9px; left: 8%;
+    width: 28%;
+    height: 12px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 6;
+    pointer-events: none;
+}
+.snowcap.snowcap-2::after { left: auto; right: 10%; width: 22%; height: 10px; }
+
+.snow-label::after {
+    content: '❄';
+    position: absolute;
+    top: 2px; right: 4px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.75);
+    text-shadow: 0 0 4px #fff;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+/* ============================================================
+   ГИРЛЯНДА — СВЕТИТСЯ
+   ============================================================ */
+.garland-wrap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 140px;
+    pointer-events: none;
+    z-index: 150;
+    overflow: visible;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,0.25));
+}
+.garland-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.bulb-svg { animation: bulbPulse 1.6s ease-in-out infinite; transform-origin: center; }
+@keyframes bulbPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+.bulb-glow { animation: glowPulse 1.6s ease-in-out infinite; transform-origin: center; }
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.25; }
+}
+.bulb-core { animation: bulbPulse 1.6s ease-in-out infinite; transform-origin: center; }
 
 /* ============================================================
    ВЕРХНЯЯ ПАНЕЛЬ
    ============================================================ */
-.top-bar { display: flex; justify-content: space-between; align-items: flex-start; padding: calc(16px + var(--st)) 20px 16px; z-index: 100; }
-.icon-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--panel-border); width: 44px; height: 44px; border-radius: 14px; font-size: 20px; color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(10px); transition: transform 0.1s; }
+.top-bar { display: flex; justify-content: space-between; align-items: flex-start; padding: calc(16px + var(--st) + 20px) 20px 16px; z-index: 100; position: relative; }
+.icon-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--panel-border); width: 44px; height: 44px; border-radius: 14px; font-size: 20px; color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(10px); transition: transform 0.1s; position: relative; overflow: visible; }
 .icon-btn:active { transform: scale(0.9); }
 .balances { display: flex; flex-direction: row; gap: 8px; margin-left: auto; align-items: center; }
-.bal-box { background: rgba(0,0,0,0.5); padding: 8px 16px; border-radius: 12px; font-size: 14px; font-weight: 800; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px); font-family: 'Orbitron', sans-serif; color: var(--text-main); letter-spacing: 1px; }
+.bal-box { background: rgba(0,0,0,0.5); padding: 8px 16px; border-radius: 12px; font-size: 14px; font-weight: 800; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px); font-family: 'Orbitron', sans-serif; color: var(--text-main); letter-spacing: 1px; position: relative; overflow: visible; }
 body.theme-light .bal-box { background: rgba(255,255,255,0.9); border-color: rgba(0,0,0,0.1); }
 
 /* ============================================================
    ГЛАВНЫЙ ЭКРАН
    ============================================================ */
 .main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; position: relative; }
-.status-bar { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 12px; padding: 12px 16px; width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+.status-bar { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 12px; padding: 12px 16px; width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); position: relative; overflow: visible; }
 .rarity-info { display: flex; flex-direction: column; gap: 6px; }
 .rarity-name { font-size: 13px; font-weight: 800; text-transform: uppercase; color: var(--accent-blue); letter-spacing: 0.5px; }
 .dots { display: flex; gap: 4px; }
@@ -62,14 +146,44 @@ body.theme-light .bal-box { background: rgba(255,255,255,0.9); border-color: rgb
 
 .plate-zone { width: 100%; display: flex; flex-direction: column; align-items: center; cursor: pointer; margin-bottom: 20px; transition: transform 0.1s; }
 .plate-zone:active { transform: scale(0.97); }
-.plate { display: grid; grid-template-columns: 1fr 85px; height: 100px; width: 100%; max-width: 380px; border-radius: 8px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 0 35px var(--accent-glow), 0 10px 20px rgba(0,0,0,0.6); position: relative; transition: background 0.3s; }
-.plate-main { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+
+/* ВАЖНО: без тёмной маски — видно как крутятся барабаны */
+.plate {
+    display: grid;
+    grid-template-columns: 1fr 85px;
+    height: 100px;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #fff;
+    box-shadow: 0 0 35px var(--accent-glow), 0 10px 20px rgba(0,0,0,0.6);
+    position: relative;
+    transition: background 0.3s;
+    background: linear-gradient(180deg, #f4f4f4 0%, #d4d4d4 100%);
+}
+.plate-main {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px 0 0 6px;
+    background: transparent; /* прозрачно, чтобы был виден фон плашки */
+}
 .reels { position: absolute; top: 0; left: 0; width: 100%; will-change: transform; }
-.reel { height: 100px; line-height: 100px; text-align: center; font-family: 'Arial Black', Impact, sans-serif; font-size: clamp(42px, 14vw, 56px); white-space: nowrap; font-weight: 900; }
-.plate-side { display: flex; flex-direction: column; justify-content: center; align-items: center; border-left: 2px solid #111; background: transparent; }
-.region { font-family: 'Arial Black', Impact, sans-serif; font-size: 34px; line-height: 1; color: #111; margin-top: -2px; }
+.reel {
+    height: 100px; line-height: 100px; text-align: center;
+    font-family: 'RoadNumbers', 'Oswald', 'Arial Narrow', Impact, sans-serif;
+    font-size: clamp(42px, 14vw, 56px);
+    white-space: nowrap; font-weight: normal;
+    letter-spacing: 1px;
+    color: #111;
+}
+.plate-side { display: flex; flex-direction: column; justify-content: center; align-items: center; border-left: 2px solid #111; background: transparent; border-radius: 0 6px 6px 0; }
+.region { font-family: 'RoadNumbers', 'Oswald', 'Arial Narrow', Impact, sans-serif; font-size: 34px; line-height: 1; color: #111; margin-top: -2px; font-weight: normal; }
 .flag-box { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
-.rus-text { font-family: 'Arial', sans-serif; font-size: 12px; font-weight: 900; color: #111; }
+.rus-text { font-family: 'Oswald', 'Arial', sans-serif; font-size: 12px; font-weight: 700; color: #111; letter-spacing: 0.5px; }
 .flag-icon { width: 22px; height: 14px; display: flex; flex-direction: column; border: 1px solid #111; }
 .flag-white { flex: 1; background: #fff; }
 .flag-blue  { flex: 1; background: #0039a6; }
@@ -102,8 +216,8 @@ body.theme-light .bal-box { background: rgba(255,255,255,0.9); border-color: rgb
 .tags-container { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 20px; height: 50px; }
 .plate-tag { font-size: 14px; font-weight: 600; color: var(--text-main); text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); line-height: 1.3; }
 
-.description { font-size: 13px; color: var(--text-sub); font-weight: 600; text-align: center; margin-top: auto; margin-bottom: 40px; }
-.bottom-country { position: absolute; bottom: calc(20px + var(--sb)); background: var(--panel-bg); padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; border: 1px solid var(--panel-border); backdrop-filter: blur(5px); }
+.description { font-size: 13px; color: var(--text-sub); font-weight: 600; text-align: center; margin-top: 12px; margin-bottom: 12px; }
+.bottom-country { position: absolute; bottom: calc(20px + var(--sb)); background: var(--panel-bg); padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; border: 1px solid var(--panel-border); backdrop-filter: blur(5px); overflow: visible; }
 
 /* ============================================================
    МЕНЮ
@@ -111,39 +225,40 @@ body.theme-light .bal-box { background: rgba(255,255,255,0.9); border-color: rgb
 .screen { display: none; flex-direction: column; height: 100%; background: var(--bg-gradient); position: absolute; inset: 0; z-index: 200; overflow-y: auto; }
 .screen.active { display: flex; animation: slideUp 0.3s ease-out; }
 @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-.scr-head { display: flex; align-items: center; gap: 16px; padding: calc(16px + var(--st)) 20px 16px; font-size: 18px; font-weight: 800; position: sticky; top: 0; background: rgba(5, 10, 23, 0.8); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--panel-border); color: var(--text-main); }
+.scr-head { display: flex; align-items: center; gap: 16px; padding: calc(16px + var(--st) + 20px) 20px 16px; font-size: 18px; font-weight: 800; position: sticky; top: 0; background: rgba(5, 10, 23, 0.8); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--panel-border); color: var(--text-main); }
 body.theme-light .scr-head { background: rgba(255,255,255,0.8); }
 
 .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; }
-.menu-card { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; cursor: pointer; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.4); backdrop-filter: blur(10px); aspect-ratio: 1.6; justify-content: flex-end; transition: transform 0.1s; }
+.menu-card { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 12px; display: flex; flex-direction: column; overflow: visible; cursor: pointer; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.4); backdrop-filter: blur(10px); aspect-ratio: 1.6; justify-content: flex-end; transition: transform 0.1s; }
 .menu-card:active { transform: scale(0.96); }
 .menu-card.wide { grid-column: span 2; aspect-ratio: 2.8; }
-.menu-card-img { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 60px; opacity: 0.8; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); }
-.menu-card-title { position: relative; z-index: 2; padding: 10px 12px; font-size: 11px; font-weight: 800; text-transform: uppercase; background: linear-gradient(0deg, rgba(5,10,23,0.95) 0%, rgba(5,10,23,0) 100%); color: #fff; letter-spacing: 1px; text-shadow: 0 1px 3px #000; }
+.menu-card-img { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 60px; opacity: 0.8; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); border-radius: 12px; overflow: hidden; }
+.menu-card-title { position: relative; z-index: 2; padding: 10px 12px; font-size: 11px; font-weight: 800; text-transform: uppercase; background: linear-gradient(0deg, rgba(5,10,23,0.95) 0%, rgba(5,10,23,0) 100%); color: #fff; letter-spacing: 1px; text-shadow: 0 1px 3px #000; border-radius: 0 0 12px 12px; }
 body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%); color: #1a202c; text-shadow: none; }
 .menu-card.active { border-color: var(--accent-blue); box-shadow: 0 0 15px var(--accent-glow); }
 
 /* ============================================================
    СПИСКИ И ЭЛЕМЕНТЫ
    ============================================================ */
-.list-item { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 12px; padding: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: var(--text-main); backdrop-filter: blur(5px); }
-.btn { border: none; border-radius: 8px; padding: 10px 16px; font-weight: 800; font-size: 12px; cursor: pointer; color: #fff; text-transform: uppercase; transition: transform 0.1s; }
+.list-item { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 12px; padding: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: var(--text-main); backdrop-filter: blur(5px); position: relative; overflow: visible; }
+.btn { border: none; border-radius: 8px; padding: 10px 16px; font-weight: 800; font-size: 12px; cursor: pointer; color: #fff; text-transform: uppercase; transition: transform 0.1s; position: relative; overflow: hidden; }
 .btn:active { transform: scale(0.95); }
 .btn-blue { background: var(--accent-blue); box-shadow: 0 4px 15px var(--accent-glow); }
 .btn-green { background: #10b981; }
 .btn-red { background: #ef4444; }
 .btn-gold { background: var(--gold); color: #000; }
+.btn-disabled { background: #475569; color: #94a3b8; cursor: not-allowed; }
 .btn:disabled { opacity: 0.5; cursor: default; }
 .input-field { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--panel-border); background: rgba(0,0,0,0.2); color: var(--text-main); font-weight: 700; margin-bottom: 10px; font-size: 14px; text-transform: uppercase; }
 
 /* КАЗИНО */
 .case-container { display: flex; flex-direction: column; gap: 15px; padding: 20px; align-items: center; }
-.case-item { width: 100%; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.case-item { width: 100%; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; position: relative; overflow: visible; }
 .case-box { font-size: 64px; filter: drop-shadow(0 0 20px var(--accent-blue)); }
 
 /* ГАРАЖ */
 .garage-grid { display: flex; flex-direction: column; gap: 15px; padding: 20px; }
-.garage-card { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.garage-card { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: visible; }
 .car-header { display: flex; justify-content: space-between; align-items: center; }
 .car-icon { font-size: 48px; filter: drop-shadow(0 0 10px var(--accent-blue)); }
 .car-plate-slot { background: rgba(0,0,0,0.4); border: 1px dashed var(--text-sub); border-radius: 8px; padding: 10px; text-align: center; font-weight: 800; color: var(--text-sub); cursor: pointer; }
@@ -151,7 +266,7 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
 
 /* СЕТКА ТЕМ */
 .themes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; }
-.theme-card { border-radius: 12px; padding: 16px; cursor: pointer; border: 2px solid transparent; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100px; color: #fff; text-shadow: 0 1px 3px #000; }
+.theme-card { border-radius: 12px; padding: 16px; cursor: pointer; border: 2px solid transparent; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100px; color: #fff; text-shadow: 0 1px 3px #000; position: relative; overflow: visible; }
 .theme-card.active { border-color: var(--accent-blue); box-shadow: 0 0 15px var(--accent-glow); }
 .theme-card.locked { opacity: 0.7; }
 
@@ -159,33 +274,57 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 5000; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
 .modal-overlay.show { display: flex; animation: fadeIn 0.25s ease-out; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.modal-card { background: var(--bg-main); border: 1px solid var(--panel-border); border-radius: 20px; padding: 28px 24px 22px; width: 100%; max-width: 340px; text-align: center; box-shadow: var(--accent-glow); animation: modalPop 0.35s cubic-bezier(.2,1.4,.4,1); color: var(--text-main); max-height: 80vh; overflow-y: auto; }
+.modal-card { background: var(--bg-main); border: 1px solid var(--panel-border); border-radius: 20px; padding: 28px 24px 22px; width: 100%; max-width: 340px; text-align: center; box-shadow: var(--accent-glow); animation: modalPop 0.35s cubic-bezier(.2,1.4,.4,1); color: var(--text-main); max-height: 80vh; overflow-y: auto; position: relative; }
 @keyframes modalPop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .modal-emoji { font-size: 56px; line-height: 1; margin-bottom: 12px; }
 .modal-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
 .modal-sub { font-size: 13px; color: var(--text-sub); font-weight: 600; margin-bottom: 18px; }
 .modal-reward { background: rgba(0,122,255,0.15); border: 1px solid var(--accent-blue); border-radius: 14px; padding: 14px; font-size: 18px; font-weight: 900; color: var(--text-main); margin-bottom: 18px; font-family: 'Orbitron'; }
-.modal-btn { width: 100%; background: var(--accent-blue); color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 15px var(--accent-glow); }
+.modal-btn { width: 100%; background: var(--accent-blue); color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 15px var(--accent-glow); position: relative; overflow: hidden; }
 
 /* ТОСТ */
 .toast { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: #fff; color: #000; padding: 12px 24px; border-radius: 30px; font-size: 13px; font-weight: 800; z-index: 10000; transition: top 0.3s; max-width: 90vw; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 .toast.show { top: 40px; }
+
+/* ПЛАШКА РАЗРАБОТЧИКОВ */
+.credits { text-align: center; color: var(--text-sub); font-size: 11px; font-weight: 700; margin-top: 30px; line-height: 1.6; }
+.credits b { color: var(--accent-blue); }
 </style>
 </head>
 <body class="theme-dark">
 
+<canvas id="snow-canvas"></canvas>
+
 <div id="app">
+  <!-- ГИРЛЯНДА (светится) -->
+  <div class="garland-wrap">
+    <svg viewBox="0 0 430 140" preserveAspectRatio="none">
+      <defs>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <path d="M -10 20 Q 215 110 440 20" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M -10 60 Q 215 150 440 60" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <g id="bulbs" filter="url(#glow)"></g>
+    </svg>
+  </div>
+
   <div id="game" style="height:100%;display:flex;flex-direction:column">
     <div class="top-bar">
-      <button class="icon-btn" onclick="UI.open('menu')">☰</button>
+      <button class="icon-btn snowcap snow-label" onclick="UI.open('menu')">☰</button>
       <div class="balances">
-        <div class="bal-box" id="money">0 ₽</div>
-        <div class="bal-box" id="bitcoin" style="color:var(--gold)">0 ₿</div>
+        <div class="bal-box snowcap snow-label" id="money">0 ₽</div>
+        <div class="bal-box snowcap snow-label" id="bitcoin" style="color:var(--gold)">0 ₿</div>
       </div>
     </div>
 
     <div class="main">
-      <div class="status-bar">
+      <div class="status-bar snowcap snow-label">
         <div class="rarity-info">
           <div class="rarity-name" id="rarity-name">ОБЫЧНЫЙ</div>
           <div class="dots" id="dots">
@@ -196,7 +335,7 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
       </div>
 
       <div class="plate-zone" onclick="Game.spin()">
-        <div class="plate type-civil" id="plate">
+        <div class="plate type-civil snowcap snowcap-2" id="plate">
           <div class="plate-main">
             <div class="reels" id="reels"><div class="reel">А 000 АА</div></div>
           </div>
@@ -216,7 +355,7 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
 
       <div class="description" id="description">Стоимость спина: 5 000 ₽</div>
       
-      <div class="bottom-country">
+      <div class="bottom-country snowcap snow-label">
         <div class="flag-icon"><div class="flag-white"></div><div class="flag-blue"></div><div class="flag-red"></div></div>
         Россия
       </div>
@@ -225,92 +364,97 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
 
   <!-- МЕНЮ -->
   <div id="scr-menu" class="screen">
-    <div class="scr-head"><button class="icon-btn" onclick="UI.close('menu')">←</button><span>Меню</span></div>
+    <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('menu')">←</button><span>Меню</span></div>
     <div class="menu-grid">
-      <div class="menu-card wide" onclick="UI.close('menu')" style="border-color:var(--accent-blue);">
+      <div class="menu-card wide snowcap snow-label" onclick="UI.close('menu')" style="border-color:var(--accent-blue);">
         <div class="menu-card-img">🔢</div>
         <div class="menu-card-title">Генератор</div>
       </div>
-      <div class="menu-card wide" onclick="UI.open('tasks')">
+      <div class="menu-card wide snowcap snow-label" onclick="UI.open('tasks')">
         <div class="menu-card-img">📝</div>
         <div class="menu-card-title">Ежедневные задания</div>
       </div>
-      <div class="menu-card" onclick="UI.open('inventory')">
+      <div class="menu-card snowcap snow-label" onclick="UI.open('inventory')">
         <div class="menu-card-img">🗂️</div>
         <div class="menu-card-title">Коллекция</div>
       </div>
-      <div class="menu-card" onclick="UI.open('safe')">
+      <div class="menu-card snowcap snow-label" onclick="UI.open('safe')">
         <div class="menu-card-img">🔐</div>
         <div class="menu-card-title">Сейф</div>
       </div>
-      <div class="menu-card" onclick="UI.open('garage')">
+      <div class="menu-card snowcap snow-label" onclick="UI.open('garage')">
         <div class="menu-card-img">🏎️</div>
         <div class="menu-card-title">Гараж</div>
       </div>
-      <div class="menu-card" onclick="UI.open('cases')">
+      <div class="menu-card snowcap snow-label" onclick="UI.open('cases')">
         <div class="menu-card-img">🎁</div>
         <div class="menu-card-title">Казино</div>
       </div>
-      <div class="menu-card" onclick="UI.open('themes')">
+      <div class="menu-card snowcap snow-label" onclick="UI.open('themes')">
         <div class="menu-card-img">🎨</div>
         <div class="menu-card-title">Темы</div>
       </div>
-      <div class="menu-card" onclick="UI.open('upgrades')">
+      <div class="menu-card snowcap snow-label" onclick="UI.open('upgrades')">
         <div class="menu-card-img">⚡</div>
         <div class="menu-card-title">Улучшения</div>
       </div>
-      <div class="menu-card wide" onclick="UI.open('settings')">
+      <div class="menu-card wide snowcap snow-label" onclick="UI.open('settings')">
         <div class="menu-card-img">⚙️</div>
         <div class="menu-card-title">Настройки</div>
       </div>
+    </div>
+    <div class="credits">
+      🎄 NOMERIX 🎄<br>
+      Разработчики: <b>Moroz</b> и <b>Zima</b><br>
+      С Новым Годом! ❄️
     </div>
   </div>
 
   <!-- КАЗИНО -->
   <div id="scr-cases" class="screen">
-    <div class="scr-head"><button class="icon-btn" onclick="UI.close('cases')">←</button><span>Казино</span></div>
+    <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('cases')">←</button><span>Казино</span></div>
     <div class="case-container" id="cases-list"></div>
   </div>
 
   <!-- ГАРАЖ -->
   <div id="scr-garage" class="screen">
-    <div class="scr-head"><button class="icon-btn" onclick="UI.close('garage')">←</button><span>Гараж</span></div>
+    <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('garage')">←</button><span>Гараж</span></div>
     <div class="garage-grid" id="garage-list"></div>
   </div>
 
   <!-- КОЛЛЕКЦИЯ -->
   <div id="scr-inventory" class="screen">
-    <div class="scr-head"><button class="icon-btn" onclick="UI.close('inventory')">←</button><span>Коллекция</span></div>
+    <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('inventory')">←</button><span>Коллекция</span></div>
     <div id="inv-list" style="padding:20px;"></div>
   </div>
 
   <!-- СЕЙФ -->
   <div id="scr-safe" class="screen">
-    <div class="scr-head"><button class="icon-btn" onclick="UI.close('safe')">←</button><span>Сейф</span></div>
+    <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('safe')">←</button><span>Сейф</span></div>
     <div id="safe-list" style="padding:20px;"></div>
   </div>
 
   <!-- ТЕМЫ -->
   <div id="scr-themes" class="screen">
-    <div class="scr-head"><button class="icon-btn" onclick="UI.close('themes')">←</button><span>Темы</span></div>
+    <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('themes')">←</button><span>Темы</span></div>
     <div class="themes-grid" id="themes-list"></div>
   </div>
 
-  <!-- УЛУЧШЕНИЯ (Инвентарь) -->
+  <!-- УЛУЧШЕНИЯ -->
   <div id="scr-upgrades" class="screen">
-    <div class="scr-head"><button class="icon-btn" onclick="UI.close('upgrades')">←</button><span>Улучшения</span></div>
+    <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('upgrades')">←</button><span>Улучшения</span></div>
     <div id="upgrades-list" style="padding:20px;"></div>
   </div>
 
   <!-- ЗАДАНИЯ -->
   <div id="scr-tasks" class="screen">
-    <div class="scr-head"><button class="icon-btn" onclick="UI.close('tasks')">←</button><span>Задания</span></div>
+    <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('tasks')">←</button><span>Задания</span></div>
     <div id="tasks-list" style="padding:20px;"></div>
   </div>
 
   <!-- НАСТРОЙКИ -->
   <div id="scr-settings" class="screen">
-    <div class="scr-head"><button class="icon-btn" onclick="UI.close('settings')">←</button><span>Настройки</span></div>
+    <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('settings')">←</button><span>Настройки</span></div>
     <div style="padding:20px;">
       <div style="font-weight:800; margin-bottom:10px;">Промокод</div>
       <input type="text" id="promo-input" class="input-field" placeholder="ВВЕДИ КОД">
@@ -319,10 +463,22 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
       <div style="font-weight:800; margin-bottom:10px;">Установка</div>
       <button onclick="Settings.installPWA()" class="btn btn-green" style="width:100%; margin-bottom:20px;">📲 Установить на телефон</button>
 
-      <div style="font-weight:800; margin-bottom:10px;">Опасная зона</div>
+      <div style="font-weight:800; margin-bottom:10px;">О игре</div>
+      <div class="list-item" style="flex-direction:column; align-items:flex-start; gap:8px;">
+        <b style="font-size:15px;">🎄 NOMERIX</b>
+        <span style="font-size:12px; color:var(--text-sub); line-height:1.5;">
+          Симулятор генерации автомобильных номеров. Крути барабан, собирай редкие комбинации,
+          продавай их, улучшай инвентарь и покупай машины. Чем красивее номер — тем он дороже!
+        </span>
+        <span style="font-size:12px; color:var(--text-sub); line-height:1.5;">
+          🎅 Разработчики: <b style="color:var(--accent-blue);">Moroz</b> и <b style="color:var(--accent-blue);">Zima</b>
+        </span>
+      </div>
+
+      <div style="font-weight:800; margin-bottom:10px; margin-top:20px;">Опасная зона</div>
       <button onclick="Settings.reset()" class="btn btn-red" style="width:100%;">Сбросить весь прогресс</button>
       
-      <div style="text-align:center; color:var(--text-sub); font-size:11px; margin-top:30px; font-weight:700;">NOMERIX — Moroz Company © 2025</div>
+      <div class="credits">NOMERIX — Moroz &amp; Zima © 2025</div>
     </div>
   </div>
 
@@ -330,7 +486,7 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
 
 <!-- МОДАЛКА ВЫБОРА НОМЕРА ДЛЯ МАШИНЫ -->
 <div class="modal-overlay" id="plate-select-modal">
-  <div class="modal-card">
+  <div class="modal-card snowcap">
     <div class="modal-title" style="margin-bottom:15px;">Выбери номер для машины</div>
     <div id="plate-select-list" style="max-height: 40vh; overflow-y: auto; margin-bottom: 15px; text-align: left;"></div>
     <button class="modal-btn" onclick="$('plate-select-modal').classList.remove('show')">Отмена</button>
@@ -339,7 +495,7 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
 
 <!-- МОДАЛКА РЕЗУЛЬТАТА -->
 <div class="modal-overlay" id="result-modal">
-  <div class="modal-card">
+  <div class="modal-card snowcap">
     <div class="modal-title" id="res-title">Результат</div>
     <div class="modal-sub" id="res-sub"></div>
     <div class="modal-reward" id="res-reward"></div>
@@ -352,7 +508,7 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
 <script>
 'use strict';
 
-const CFG = { COST: 5000, START: 500000, KEY: 'nomerix_v57' };
+const CFG = { COST: 5000, START: 500000, KEY: 'nomerix_v58' };
 
 const RARITIES = [
   { lvl:1, name:'МУСОР',        color:'#475569', chance:14.0, min:500,       max:5000 },
@@ -479,7 +635,6 @@ function genPlate(rarity) {
   const tier = TIER_BY_LVL[rarity.lvl] || 'common';
   return genRu(tier);
 }
-const RANDOM_REEL_TEXTS = Array.from({length:20}, () => genPlate(RARITIES[1]).text);
 
 /* ============================================================
    СОСТОЯНИЕ
@@ -488,14 +643,14 @@ const DEFAULT_STATE = {
   money: CFG.START,
   bitcoin: 15, 
   inventory: [],
-  safe: [], // Бесконечный сейф
-  garage: [], // Купленные машины
+  safe: [],
+  garage: [],
   spinning: false,
   boosts: {},
   theme: 'dark',
   unlockedThemes: ['dark'],
   invLvl: 0,
-  tasks: { spins: 0, sales: 0, claimed: false }
+  tasks: { spins: 0, sales: 0, claimed: false, lastReset: new Date().toDateString() }
 };
 
 let State = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -504,6 +659,11 @@ function saveGame() { try { localStorage.setItem(CFG.KEY, JSON.stringify(State))
 function loadGame() {
   const raw = localStorage.getItem(CFG.KEY);
   if (raw) { try { State = { ...State, ...JSON.parse(raw), spinning: false }; } catch(e){} }
+  const today = new Date().toDateString();
+  if (!State.tasks || State.tasks.lastReset !== today) {
+    State.tasks = { spins: 0, sales: 0, claimed: false, lastReset: today };
+    saveGame();
+  }
   applyTheme(State.theme);
 }
 
@@ -548,7 +708,7 @@ const UI = {
     if (!State.inventory.length) html += '<div style="text-align:center;color:var(--text-sub);padding:20px;">Пусто. Крути номера!</div>';
     
     State.inventory.forEach((i, idx) => {
-      html += `<div class="list-item">
+      html += `<div class="list-item snowcap">
         <div>
           <b style="font-size:16px;">${i.plate} ${i.region}</b><br>
           <span style="color:${i.color};font-size:12px;font-weight:800;">${fmtRub(i.price)}</span>
@@ -567,7 +727,7 @@ const UI = {
     if (!State.safe.length) html += '<div style="text-align:center;color:var(--text-sub);padding:20px;">Сейф пуст</div>';
     
     State.safe.forEach((item, idx) => {
-      html += `<div class="list-item">
+      html += `<div class="list-item snowcap">
         <div><b>${item.plate} ${item.region}</b><br><span style="color:${item.color};font-size:12px;font-weight:800;">${fmtRub(item.price)}</span></div>
         <button onclick="Game.fromSafe(${idx})" class="btn btn-green">Забрать</button>
       </div>`;
@@ -582,7 +742,7 @@ const UI = {
       const canBuy = State.tasks.sales >= car.reqSales;
       
       if (!ownedCar) {
-        html += `<div class="garage-card">
+        html += `<div class="garage-card snowcap">
           <div class="car-header">
             <div>
               <b style="font-size:16px;">${car.name}</b><br>
@@ -600,7 +760,7 @@ const UI = {
           plateHtml = `<div class="car-plate-slot" onclick="Garage.openSelect('${car.id}')">+ Установить номер</div>`;
         }
         
-        html += `<div class="garage-card" style="border-color:var(--accent-blue);">
+        html += `<div class="garage-card snowcap" style="border-color:var(--accent-blue);">
           <div class="car-header">
             <div>
               <b style="font-size:16px;">${car.name}</b><br>
@@ -620,7 +780,7 @@ const UI = {
     let html = '';
     CASES.forEach(c => {
       const priceStr = c.currency === 'btc' ? c.price + ' ₿' : fmtRub(c.price);
-      html += `<div class="case-item">
+      html += `<div class="case-item snowcap">
         <div class="case-box">${c.icon}</div>
         <div style="font-weight:800; font-size:16px;">${c.name}</div>
         <button onclick="Casino.openCase('${c.id}')" class="btn btn-blue" style="width:100%;">Купить за ${priceStr}</button>
@@ -634,7 +794,7 @@ const UI = {
     THEMES.forEach(t => {
       const owned = State.unlockedThemes.includes(t.id);
       const active = State.theme === t.id;
-      html += `<div class="theme-card ${active?'active':''} ${owned?'':'locked'}" style="background:${t.bg};" onclick="Shop.buyTheme('${t.id}')">
+      html += `<div class="theme-card snowcap ${active?'active':''} ${owned?'':'locked'}" style="background:${t.bg};" onclick="Shop.buyTheme('${t.id}')">
         <div style="font-weight:800; font-size:14px; margin-bottom:5px;">${t.name}</div>
         <div style="font-size:11px; font-weight:700;">${owned ? (active ? 'Активна' : 'Выбрать') : t.price + ' ₿'}</div>
       </div>`;
@@ -644,26 +804,24 @@ const UI = {
 
   renderUpgrades() {
     let html = '';
-    // Бусты
     BOOSTS.forEach(b => {
       const lvl = State.boosts[b.id] || 0;
       const price = b.basePrice * Math.pow(2, lvl);
-      html += `<div class="list-item">
+      html += `<div class="list-item snowcap">
         <div><b>${b.name} (Ур. ${lvl}/${b.maxLvl})</b><br><span style="font-size:12px; color:var(--text-sub);">${b.desc}</span><br><b style="color:var(--gold)">${lvl>=b.maxLvl?'МАКС':price+' ₿'}</b></div>
         <button onclick="Shop.buyBoost('${b.id}')" class="btn btn-blue" ${lvl>=b.maxLvl?'disabled':''}>Купить</button>
       </div>`;
     });
 
-    // Улучшение инвентаря
     html += `<div style="font-weight:800; margin:20px 0 10px;">Улучшение инвентаря</div>`;
     const nextSlot = INVENTORY_SLOTS[State.invLvl + 1];
     if (nextSlot) {
-      html += `<div class="list-item">
+      html += `<div class="list-item snowcap">
         <div><b>Слоты: ${INVENTORY_SLOTS[State.invLvl].limit} → ${nextSlot.limit}</b><br><b style="color:var(--gold)">${nextSlot.price} ₿</b></div>
         <button onclick="Shop.buyInv()" class="btn btn-blue">Улучшить</button>
       </div>`;
     } else {
-      html += `<div class="list-item" style="justify-content:center; color:var(--accent-blue); font-weight:800;">Максимальный уровень (${INVENTORY_SLOTS[State.invLvl].limit} мест)</div>`;
+      html += `<div class="list-item snowcap" style="justify-content:center; color:var(--accent-blue); font-weight:800;">Максимальный уровень (${INVENTORY_SLOTS[State.invLvl].limit} мест)</div>`;
     }
 
     $('upgrades-list').innerHTML = html;
@@ -671,11 +829,11 @@ const UI = {
 
   renderTasks() {
     let html = `
-      <div class="list-item">
+      <div class="list-item snowcap">
         <div><b>Сделать 10 спинов</b><br><span style="font-size:12px; color:var(--text-sub);">${State.tasks.spins}/10</span></div>
         <div style="color:var(--gold); font-weight:800;">5000 ₽</div>
       </div>
-      <div class="list-item">
+      <div class="list-item snowcap">
         <div><b>Продать 5 номеров</b><br><span style="font-size:12px; color:var(--text-sub);">${State.tasks.sales}/5</span></div>
         <div style="color:var(--gold); font-weight:800;">10000 ₽</div>
       </div>
@@ -698,8 +856,9 @@ function applyTheme(id) {
    ЛОГИКА ИГРЫ
    ============================================================ */
 function rollRarity() {
-  const chances = RARITIES.map(r => r.chance);
-  let total = chances.reduce((a,b)=>a+b,0);
+  const lucky = State.boosts.lucky || 0;
+  const chances = RARITIES.map((r, i) => i >= 3 ? r.chance * (1 + lucky * 0.1) : r.chance);
+  const total = chances.reduce((a,b)=>a+b,0);
   let r = Math.random() * total, cum = 0;
   for (let i=0; i<RARITIES.length; i++) { cum += chances[i]; if (r <= cum) return RARITIES[i]; }
   return RARITIES[1];
@@ -714,6 +873,7 @@ const Game = {
     if (State.inventory.length >= maxSlots) return showToast('Инвентарь полон! Улучши в магазине.');
 
     State.spinning = true;
+    const safety = setTimeout(() => { State.spinning = false; }, 5000);
     State.money -= cost;
     State.tasks.spins++;
     UI.update(); UI.resetDots();
@@ -724,7 +884,7 @@ const Game = {
     const finalPrice = Math.floor((rnd(win.max - win.min) + win.min) * mult);
 
     const plateEl = $('plate');
-    plateEl.className = 'plate'; 
+    plateEl.className = 'plate snowcap snowcap-2 type-civil';
 
     $('rarity-name').textContent = 'КРУТИМ...';
     $('rarity-name').style.color = 'var(--text-sub)';
@@ -734,9 +894,13 @@ const Game = {
     const reels = $('reels');
     reels.innerHTML = '';
     const frag = document.createDocumentFragment();
-    RANDOM_REEL_TEXTS.forEach(text => {
-      const d = document.createElement('div'); d.className = 'reel'; d.textContent = text; frag.appendChild(d);
-    });
+    const noiseCount = 20;
+    for (let i = 0; i < noiseCount; i++) {
+      const d = document.createElement('div');
+      d.className = 'reel';
+      d.textContent = genPlate(RARITIES[rnd(3)]).text;
+      frag.appendChild(d);
+    }
     const finalDiv = document.createElement('div'); finalDiv.className = 'reel'; finalDiv.textContent = generated.text; frag.appendChild(finalDiv);
     reels.appendChild(frag);
 
@@ -746,7 +910,7 @@ const Game = {
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        const targetY = -(RANDOM_REEL_TEXTS.length * 100);
+        const targetY = -(noiseCount * 100);
         reels.style.transition = 'transform 2.5s cubic-bezier(.15,.85,.2,1)';
         reels.style.transform = `translateY(${targetY}px)`;
 
@@ -754,8 +918,9 @@ const Game = {
 
         setTimeout(() => {
           clearInterval(rTimer);
+          clearTimeout(safety);
           $('region').textContent = generated.region;
-          plateEl.classList.add('type-' + generated.type);
+          plateEl.className = 'plate snowcap snowcap-2 type-' + generated.type;
           UI.setRarity(win);
           $('price').textContent = fmtRub(finalPrice);
           
@@ -803,7 +968,7 @@ const Garage = {
     const car = CARS.find(c => c.id === carId);
     if (State.money < car.price) return showToast('Не хватает денег!');
     State.money -= car.price;
-    State.garage.push({ carId: car.id, name: car.name, icon: car.icon, plate: null, region: null, totalPrice: car.price });
+    State.garage.push({ carId: car.id, name: car.name, icon: car.icon, plate: null, region: null, totalPrice: car.price, plateColor: null, plateType: null, platePrice: 0 });
     UI.update(); UI.renderGarage(); saveGame();
     showToast('✅ Машина куплена!');
   },
@@ -826,7 +991,9 @@ const Garage = {
     const num = State.inventory[invIdx];
     car.plate = num.plate;
     car.region = num.region;
-    // Машина с номером стоит: Машина + Номер * 2
+    car.plateColor = num.color;
+    car.plateType = num.type;
+    car.platePrice = num.price;
     car.totalPrice = car.totalPrice + (num.price * 2);
     
     State.inventory.splice(invIdx, 1);
@@ -839,9 +1006,16 @@ const Garage = {
     if (idx === -1) return;
     const car = State.garage[idx];
     State.money += car.totalPrice;
+    if (car.plate) {
+      State.inventory.push({
+        id: uid(), plate: car.plate, region: car.region,
+        price: car.platePrice || Math.floor(car.totalPrice / 2),
+        color: car.plateColor || '#3b82f6',
+        type: car.plateType || 'civil'
+      });
+    }
     State.garage.splice(idx, 1);
     
-    // Модалка результата
     $('res-title').textContent = 'Продажа!';
     $('res-sub').textContent = `Вы продали ${car.name}`;
     $('res-reward').textContent = `+${fmtRub(car.totalPrice)}`;
@@ -868,7 +1042,6 @@ const Casino = {
       const roll = Math.random();
       let msg = '';
       let winColor = '#fff';
-      let resTitle = 'Результат';
 
       if (caseId === 'common') {
         if (roll < 0.7) {
@@ -914,7 +1087,7 @@ const Casino = {
       saveGame();
       UI.update();
       
-      $('res-title').textContent = resTitle;
+      $('res-title').textContent = 'Результат';
       $('res-sub').textContent = msg;
       $('res-reward').style.color = winColor;
       $('res-reward').textContent = caseId.toUpperCase();
@@ -966,6 +1139,7 @@ const Settings = {
     const val = $('promo-input').value.trim().toUpperCase();
     if (val === 'NOMERIX') { State.money += 100000; State.bitcoin += 5; showToast('✅ +100K ₽, +5 ₿'); }
     else if (val === 'MOROZ') { State.money += 500000; showToast('✅ +500K ₽'); }
+    else if (val === 'ZIMA') { State.money += 300000; State.bitcoin += 10; showToast('✅ +300K ₽, +10 ₿'); }
     else if (val === 'GITHUB') { State.bitcoin += 20; showToast('✅ +20 ₿'); }
     else return showToast('❌ Неверный промокод');
     $('promo-input').value = '';
@@ -986,6 +1160,85 @@ const Settings = {
   }
 };
 
+/* ============================================================
+   ГИРЛЯНДА: генерация светящихся лампочек
+   ============================================================ */
+function initGarland() {
+  const g = $('bulbs');
+  if (!g) return;
+  const colors = ['#ff3b3b','#ffd700','#3bff6b','#3b9dff','#ff3bff','#ff8a3b','#3bfff0'];
+  const arcs = [
+    { p0: [10,35], p1: [215,105], p2: [420,35] },
+    { p0: [10,75], p1: [215,145], p2: [420,75] }
+  ];
+  let html = '';
+  arcs.forEach((arc, ai) => {
+    const n = 12;
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1);
+      const x = (1-t)*(1-t)*arc.p0[0] + 2*(1-t)*t*arc.p1[0] + t*t*arc.p2[0];
+      const y = (1-t)*(1-t)*arc.p0[1] + 2*(1-t)*t*arc.p1[1] + t*t*arc.p2[1];
+      const color = colors[(i + ai*3) % colors.length];
+      const delay = (i * 0.15 + ai * 0.3).toFixed(2);
+      // ореол
+      html += `<circle class="bulb-glow" cx="${x}" cy="${y}" r="9" fill="${color}" opacity="0.55" style="animation-delay:${delay}s"/>`;
+      // сама лампочка
+      html += `<circle class="bulb-svg" cx="${x}" cy="${y}" r="4" fill="${color}" style="animation-delay:${delay}s;filter:drop-shadow(0 0 6px ${color})"/>`;
+      // блик
+      html += `<circle cx="${x-1}" cy="${y-1}" r="1.2" fill="#ffffff" opacity="0.9"/>`;
+    }
+  });
+  g.innerHTML = html;
+}
+
+/* ============================================================
+   СНЕГОПАД НА ФОНЕ
+   ============================================================ */
+function initSnow() {
+  const canvas = $('snow-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, flakes = [];
+  const COUNT = 110;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function makeFlake() {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 1 + Math.random() * 2.5,
+      s: 0.5 + Math.random() * 1.5,
+      drift: (Math.random() - 0.5) * 0.6,
+      o: 0.3 + Math.random() * 0.6
+    };
+  }
+  for (let i = 0; i < COUNT; i++) flakes.push(makeFlake());
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff';
+    for (const f of flakes) {
+      ctx.globalAlpha = f.o;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+      f.y += f.s;
+      f.x += f.drift;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      if (f.x < -5) f.x = W + 5;
+      if (f.x > W + 5) f.x = -5;
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   window.deferredPrompt = e;
@@ -995,6 +1248,8 @@ function initGame() {
   loadGame();
   UI.update();
   $('region').textContent = "77";
+  initGarland();
+  initSnow();
 }
 
 window.addEventListener('load', () => { setTimeout(initGame, 100); });
