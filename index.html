@@ -121,7 +121,6 @@ html, body { height: 100%; width: 100%; overflow: hidden; background: #000; colo
     0%, 100% { opacity: 0.9; }
     50% { opacity: 0.25; }
 }
-.bulb-core { animation: bulbPulse 1.6s ease-in-out infinite; transform-origin: center; }
 
 /* ============================================================
    ВЕРХНЯЯ ПАНЕЛЬ
@@ -147,7 +146,6 @@ body.theme-light .bal-box { background: rgba(255,255,255,0.9); border-color: rgb
 .plate-zone { width: 100%; display: flex; flex-direction: column; align-items: center; cursor: pointer; margin-bottom: 20px; transition: transform 0.1s; }
 .plate-zone:active { transform: scale(0.97); }
 
-/* ВАЖНО: без тёмной маски — видно как крутятся барабаны */
 .plate {
     display: grid;
     grid-template-columns: 1fr 85px;
@@ -169,17 +167,32 @@ body.theme-light .bal-box { background: rgba(255,255,255,0.9); border-color: rgb
     align-items: center;
     justify-content: center;
     border-radius: 6px 0 0 6px;
-    background: transparent; /* прозрачно, чтобы был виден фон плашки */
+    background: transparent;
 }
 .reels { position: absolute; top: 0; left: 0; width: 100%; will-change: transform; }
 .reel {
     height: 100px; line-height: 100px; text-align: center;
-    font-family: 'RoadNumbers', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: clamp(42px, 14vw, 56px);
     white-space: nowrap; font-weight: normal;
     letter-spacing: 1px;
     color: #111;
 }
+
+/* РАЗДЕЛЕНИЕ БУКВ И ЦИФР */
+.reel .letter {
+    font-family: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.reel .digit {
+    font-family: 'RoadNumbers', 'Oswald', 'Arial Narrow', Impact, sans-serif;
+    font-weight: normal;
+}
+.reel .sep {
+    display: inline-block;
+    width: 0.35em;
+}
+
 .plate-side { display: flex; flex-direction: column; justify-content: center; align-items: center; border-left: 2px solid #111; background: transparent; border-radius: 0 6px 6px 0; }
 .region { font-family: 'RoadNumbers', 'Oswald', 'Arial Narrow', Impact, sans-serif; font-size: 34px; line-height: 1; color: #111; margin-top: -2px; font-weight: normal; }
 .flag-box { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
@@ -296,7 +309,7 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
 <canvas id="snow-canvas"></canvas>
 
 <div id="app">
-  <!-- ГИРЛЯНДА (светится) -->
+  <!-- ГИРЛЯНДА -->
   <div class="garland-wrap">
     <svg viewBox="0 0 430 140" preserveAspectRatio="none">
       <defs>
@@ -337,7 +350,9 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
       <div class="plate-zone" onclick="Game.spin()">
         <div class="plate type-civil snowcap snowcap-2" id="plate">
           <div class="plate-main">
-            <div class="reels" id="reels"><div class="reel">А 000 АА</div></div>
+            <div class="reels" id="reels">
+              <div class="reel"><span class="letter">А</span><span class="sep"></span><span class="digit">000</span><span class="sep"></span><span class="letter">АА</span></div>
+            </div>
           </div>
           <div class="plate-side">
             <div class="region" id="region">77</div>
@@ -636,6 +651,16 @@ function genPlate(rarity) {
   return genRu(tier);
 }
 
+/* Форматирование текста номера: буквы в .letter, цифры в .digit */
+function formatReelText(text) {
+  const parts = text.split(' ');
+  return parts.map(p => {
+    if (/^[А-Яа-яA-Za-z]+$/.test(p)) return `<span class="letter">${p}</span>`;
+    if (/^[0-9]+$/.test(p)) return `<span class="digit">${p}</span>`;
+    return p;
+  }).join('<span class="sep"></span>');
+}
+
 /* ============================================================
    СОСТОЯНИЕ
    ============================================================ */
@@ -895,13 +920,17 @@ const Game = {
     reels.innerHTML = '';
     const frag = document.createDocumentFragment();
     const noiseCount = 20;
+
     for (let i = 0; i < noiseCount; i++) {
       const d = document.createElement('div');
       d.className = 'reel';
-      d.textContent = genPlate(RARITIES[rnd(3)]).text;
+      d.innerHTML = formatReelText(genPlate(RARITIES[rnd(3)]).text);
       frag.appendChild(d);
     }
-    const finalDiv = document.createElement('div'); finalDiv.className = 'reel'; finalDiv.textContent = generated.text; frag.appendChild(finalDiv);
+    const finalDiv = document.createElement('div');
+    finalDiv.className = 'reel';
+    finalDiv.innerHTML = formatReelText(generated.text);
+    frag.appendChild(finalDiv);
     reels.appendChild(frag);
 
     reels.style.transition = 'none';
@@ -1161,7 +1190,7 @@ const Settings = {
 };
 
 /* ============================================================
-   ГИРЛЯНДА: генерация светящихся лампочек
+   ГИРЛЯНДА
    ============================================================ */
 function initGarland() {
   const g = $('bulbs');
@@ -1180,11 +1209,8 @@ function initGarland() {
       const y = (1-t)*(1-t)*arc.p0[1] + 2*(1-t)*t*arc.p1[1] + t*t*arc.p2[1];
       const color = colors[(i + ai*3) % colors.length];
       const delay = (i * 0.15 + ai * 0.3).toFixed(2);
-      // ореол
       html += `<circle class="bulb-glow" cx="${x}" cy="${y}" r="9" fill="${color}" opacity="0.55" style="animation-delay:${delay}s"/>`;
-      // сама лампочка
       html += `<circle class="bulb-svg" cx="${x}" cy="${y}" r="4" fill="${color}" style="animation-delay:${delay}s;filter:drop-shadow(0 0 6px ${color})"/>`;
-      // блик
       html += `<circle cx="${x-1}" cy="${y-1}" r="1.2" fill="#ffffff" opacity="0.9"/>`;
     }
   });
