@@ -12,9 +12,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Orbitron:wght@700;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
 
 <style>
-/* ============================================================
-   ЛОКАЛЬНЫЙ ШРИФТ НОМЕРА: P/RoadNumbers.otf
-   ============================================================ */
 @font-face {
     font-family: 'RoadNumbers';
     src: url('./P/RoadNumbers.otf') format('opentype');
@@ -22,10 +19,6 @@
     font-style: normal;
     font-display: swap;
 }
-
-/* ============================================================
-   БАЗОВЫЕ СТИЛИ И ТЕМЫ
-   ============================================================ */
 :root {
     --bg-main: #050a17;
     --bg-gradient: radial-gradient(circle at 50% 0%, #10214e 0%, #050a17 70%);
@@ -39,102 +32,33 @@
     --sb: env(safe-area-inset-bottom, 0px);
     --st: env(safe-area-inset-top, 0px);
 }
-
 body.theme-dark { --bg-main: #050a17; --bg-gradient: radial-gradient(circle at 50% 0%, #10214e 0%, #050a17 70%); --panel-bg: rgba(18, 30, 63, 0.6); --panel-border: rgba(60, 120, 255, 0.3); --text-main: #fff; --text-sub: #8b9bb4; --accent-blue: #007aff; }
 body.theme-neon { --bg-main: #0a0014; --bg-gradient: radial-gradient(circle at 50% 0%, #2a0040 0%, #0a0014 70%); --panel-bg: rgba(42, 0, 64, 0.6); --panel-border: rgba(255, 0, 255, 0.3); --text-main: #00ffff; --text-sub: #a000ff; --accent-blue: #ff00ff; --accent-glow: 0 0 25px rgba(255, 0, 255, 0.6); }
 body.theme-forest { --bg-main: #0a1f0a; --bg-gradient: radial-gradient(circle at 50% 0%, #1a3a1a 0%, #0a1f0a 70%); --panel-bg: rgba(26, 58, 26, 0.6); --panel-border: rgba(76, 175, 80, 0.3); --text-main: #e0ffe0; --text-sub: #80c080; --accent-blue: #4caf50; --accent-glow: 0 0 25px rgba(76, 175, 80, 0.6); }
 body.theme-sunset { --bg-main: #2a0a1a; --bg-gradient: radial-gradient(circle at 50% 0%, #6a1838 0%, #2a0a1a 70%); --panel-bg: rgba(106, 24, 56, 0.6); --panel-border: rgba(255, 107, 53, 0.3); --text-main: #ffe0c0; --text-sub: #ffa080; --accent-blue: #ff6b35; --accent-glow: 0 0 25px rgba(255, 107, 53, 0.6); }
 body.theme-light { --bg-main: #f0f4f8; --bg-gradient: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%); --panel-bg: rgba(255, 255, 255, 0.8); --panel-border: rgba(0, 122, 255, 0.2); --text-main: #1a202c; --text-sub: #718096; --accent-blue: #007aff; --accent-glow: 0 0 25px rgba(0, 122, 255, 0.2); }
-
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', -apple-system, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; width: 100%; overflow: hidden; background: #000; color: var(--text-main); }
 #app { width: 100vw; height: 100dvh; height: 100vh; position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-gradient); margin: 0 auto; transition: background 0.3s; z-index: 2; }
 @media (min-width: 431px) { body { display: flex; justify-content: center; align-items: center; } #app { max-width: 430px; height: 90vh; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.1); } }
-
-/* ============================================================
-   ФОН: СНЕГОПАД
-   ============================================================ */
 #snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-
-/* ============================================================
-   СНЕЖНЫЕ ШАПКИ
-   ============================================================ */
 .snowcap { position: relative; }
-.snowcap::before {
-    content: '';
-    position: absolute;
-    top: -5px; left: -3%;
-    width: 106%;
-    height: 14px;
-    background: #ffffff;
-    border-radius: 50% 50% 40% 40% / 100% 100% 30% 30%;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.25), inset 0 -3px 4px rgba(180,200,230,0.6);
-    z-index: 5;
-    pointer-events: none;
-}
-.snowcap::after {
-    content: '';
-    position: absolute;
-    top: -9px; left: 8%;
-    width: 28%;
-    height: 12px;
-    background: #ffffff;
-    border-radius: 50%;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    z-index: 6;
-    pointer-events: none;
-}
+.snowcap::before { content: ''; position: absolute; top: -5px; left: -3%; width: 106%; height: 14px; background: #ffffff; border-radius: 50% 50% 40% 40% / 100% 100% 30% 30%; box-shadow: 0 3px 6px rgba(0,0,0,0.25), inset 0 -3px 4px rgba(180,200,230,0.6); z-index: 5; pointer-events: none; }
+.snowcap::after { content: ''; position: absolute; top: -9px; left: 8%; width: 28%; height: 12px; background: #ffffff; border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 6; pointer-events: none; }
 .snowcap.snowcap-2::after { left: auto; right: 10%; width: 22%; height: 10px; }
-
-.snow-label::after {
-    content: '❄';
-    position: absolute;
-    top: 2px; right: 4px;
-    font-size: 9px;
-    color: rgba(255,255,255,0.75);
-    text-shadow: 0 0 4px #fff;
-    pointer-events: none;
-    opacity: 0.8;
-}
-
-/* ============================================================
-   ГИРЛЯНДА — СВЕТИТСЯ
-   ============================================================ */
-.garland-wrap {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 140px;
-    pointer-events: none;
-    z-index: 150;
-    overflow: visible;
-    filter: drop-shadow(0 0 6px rgba(255,255,255,0.25));
-}
+.snow-label::after { content: '❄'; position: absolute; top: 2px; right: 4px; font-size: 9px; color: rgba(255,255,255,0.75); text-shadow: 0 0 4px #fff; pointer-events: none; opacity: 0.8; }
+.garland-wrap { position: absolute; top: 0; left: 0; right: 0; height: 140px; pointer-events: none; z-index: 150; overflow: visible; filter: drop-shadow(0 0 6px rgba(255,255,255,0.25)); }
 .garland-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
-
 .bulb-svg { animation: bulbPulse 1.6s ease-in-out infinite; transform-origin: center; }
-@keyframes bulbPulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.45; }
-}
+@keyframes bulbPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 .bulb-glow { animation: glowPulse 1.6s ease-in-out infinite; transform-origin: center; }
-@keyframes glowPulse {
-    0%, 100% { opacity: 0.9; }
-    50% { opacity: 0.25; }
-}
-
-/* ============================================================
-   ВЕРХНЯЯ ПАНЕЛЬ
-   ============================================================ */
+@keyframes glowPulse { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.25; } }
 .top-bar { display: flex; justify-content: space-between; align-items: flex-start; padding: calc(16px + var(--st) + 20px) 20px 16px; z-index: 100; position: relative; }
 .icon-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--panel-border); width: 44px; height: 44px; border-radius: 14px; font-size: 20px; color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(10px); transition: transform 0.1s; position: relative; overflow: visible; }
 .icon-btn:active { transform: scale(0.9); }
 .balances { display: flex; flex-direction: row; gap: 8px; margin-left: auto; align-items: center; }
 .bal-box { background: rgba(0,0,0,0.5); padding: 8px 16px; border-radius: 12px; font-size: 14px; font-weight: 800; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px); font-family: 'Orbitron', sans-serif; color: var(--text-main); letter-spacing: 1px; position: relative; overflow: visible; }
 body.theme-light .bal-box { background: rgba(255,255,255,0.9); border-color: rgba(0,0,0,0.1); }
-
-/* ============================================================
-   ГЛАВНЫЙ ЭКРАН
-   ============================================================ */
 .main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; position: relative; }
 .status-bar { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 12px; padding: 12px 16px; width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); position: relative; overflow: visible; }
 .rarity-info { display: flex; flex-direction: column; gap: 6px; }
@@ -142,57 +66,15 @@ body.theme-light .bal-box { background: rgba(255,255,255,0.9); border-color: rgb
 .dots { display: flex; gap: 4px; }
 .dot { width: 14px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.1); transition: background 0.3s; }
 .price-tag { font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 900; color: var(--accent-blue); white-space: nowrap; text-shadow: 0 0 10px rgba(0,122,255,0.6); }
-
 .plate-zone { width: 100%; display: flex; flex-direction: column; align-items: center; cursor: pointer; margin-bottom: 20px; transition: transform 0.1s; }
 .plate-zone:active { transform: scale(0.97); }
-
-.plate {
-    display: grid;
-    grid-template-columns: 1fr 85px;
-    height: 100px;
-    width: 100%;
-    max-width: 380px;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 2px solid #fff;
-    box-shadow: 0 0 35px var(--accent-glow), 0 10px 20px rgba(0,0,0,0.6);
-    position: relative;
-    transition: background 0.3s;
-    background: linear-gradient(180deg, #f4f4f4 0%, #d4d4d4 100%);
-}
-.plate-main {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px 0 0 6px;
-    background: transparent;
-}
+.plate { display: grid; grid-template-columns: 1fr 85px; height: 100px; width: 100%; max-width: 380px; border-radius: 8px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 0 35px var(--accent-glow), 0 10px 20px rgba(0,0,0,0.6); position: relative; transition: background 0.3s; background: linear-gradient(180deg, #f4f4f4 0%, #d4d4d4 100%); }
+.plate-main { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; border-radius: 6px 0 0 6px; background: transparent; }
 .reels { position: absolute; top: 0; left: 0; width: 100%; will-change: transform; }
-.reel {
-    height: 100px; line-height: 100px; text-align: center;
-    font-size: clamp(42px, 14vw, 56px);
-    white-space: nowrap; font-weight: normal;
-    letter-spacing: 1px;
-    color: #111;
-}
-
-/* РАЗДЕЛЕНИЕ БУКВ И ЦИФР */
-.reel .letter {
-    font-family: 'Oswald', 'Arial Narrow', Impact, sans-serif;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-.reel .digit {
-    font-family: 'RoadNumbers', 'Oswald', 'Arial Narrow', Impact, sans-serif;
-    font-weight: normal;
-}
-.reel .sep {
-    display: inline-block;
-    width: 0.35em;
-}
-
+.reel { height: 100px; line-height: 100px; text-align: center; font-family: 'RoadNumbers', 'Oswald', 'Arial Narrow', Impact, sans-serif; font-size: clamp(42px, 14vw, 56px); white-space: nowrap; font-weight: normal; letter-spacing: 1px; color: #111; }
+.reel .letter { font-family: 'RoadNumbers', 'Oswald', 'Arial Narrow', Impact, sans-serif; font-weight: normal; font-size: 1em; letter-spacing: 1px; display: inline-block; transform: scaleY(1.06) scaleX(0.98); transform-origin: bottom; }
+.reel .digit { font-family: 'RoadNumbers', 'Oswald', 'Arial Narrow', Impact, sans-serif; font-weight: normal; font-size: 1em; letter-spacing: 1px; }
+.reel .sep { display: inline-block; width: 0.28em; }
 .plate-side { display: flex; flex-direction: column; justify-content: center; align-items: center; border-left: 2px solid #111; background: transparent; border-radius: 0 6px 6px 0; }
 .region { font-family: 'RoadNumbers', 'Oswald', 'Arial Narrow', Impact, sans-serif; font-size: 34px; line-height: 1; color: #111; margin-top: -2px; font-weight: normal; }
 .flag-box { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
@@ -201,8 +83,6 @@ body.theme-light .bal-box { background: rgba(255,255,255,0.9); border-color: rgb
 .flag-white { flex: 1; background: #fff; }
 .flag-blue  { flex: 1; background: #0039a6; }
 .flag-red   { flex: 1; background: #d52b1e; }
-
-/* ВАРИАЦИИ НОМЕРОВ */
 .plate.type-civil { background: linear-gradient(180deg, #f4f4f4 0%, #d4d4d4 100%); }
 .plate.type-civil .reel, .plate.type-civil .region { color: #111; }
 .plate.type-taxi { background: linear-gradient(180deg, #ffeb3b 0%, #fbc02d 100%); border-color: #000; }
@@ -225,22 +105,15 @@ body.theme-light .bal-box { background: rgba(255,255,255,0.9); border-color: rgb
 .plate.type-military .plate-side { border-left-color: #fff; }
 .plate.type-military .flag-icon { border-color: #fff; }
 .plate.type-military .rus-text { color: #fff; }
-
 .tags-container { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 20px; height: 50px; }
 .plate-tag { font-size: 14px; font-weight: 600; color: var(--text-main); text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); line-height: 1.3; }
-
 .description { font-size: 13px; color: var(--text-sub); font-weight: 600; text-align: center; margin-top: 12px; margin-bottom: 12px; }
 .bottom-country { position: absolute; bottom: calc(20px + var(--sb)); background: var(--panel-bg); padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; border: 1px solid var(--panel-border); backdrop-filter: blur(5px); overflow: visible; }
-
-/* ============================================================
-   МЕНЮ
-   ============================================================ */
 .screen { display: none; flex-direction: column; height: 100%; background: var(--bg-gradient); position: absolute; inset: 0; z-index: 200; overflow-y: auto; }
 .screen.active { display: flex; animation: slideUp 0.3s ease-out; }
 @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 .scr-head { display: flex; align-items: center; gap: 16px; padding: calc(16px + var(--st) + 20px) 20px 16px; font-size: 18px; font-weight: 800; position: sticky; top: 0; background: rgba(5, 10, 23, 0.8); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--panel-border); color: var(--text-main); }
 body.theme-light .scr-head { background: rgba(255,255,255,0.8); }
-
 .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; }
 .menu-card { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 12px; display: flex; flex-direction: column; overflow: visible; cursor: pointer; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.4); backdrop-filter: blur(10px); aspect-ratio: 1.6; justify-content: flex-end; transition: transform 0.1s; }
 .menu-card:active { transform: scale(0.96); }
@@ -249,10 +122,6 @@ body.theme-light .scr-head { background: rgba(255,255,255,0.8); }
 .menu-card-title { position: relative; z-index: 2; padding: 10px 12px; font-size: 11px; font-weight: 800; text-transform: uppercase; background: linear-gradient(0deg, rgba(5,10,23,0.95) 0%, rgba(5,10,23,0) 100%); color: #fff; letter-spacing: 1px; text-shadow: 0 1px 3px #000; border-radius: 0 0 12px 12px; }
 body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%); color: #1a202c; text-shadow: none; }
 .menu-card.active { border-color: var(--accent-blue); box-shadow: 0 0 15px var(--accent-glow); }
-
-/* ============================================================
-   СПИСКИ И ЭЛЕМЕНТЫ
-   ============================================================ */
 .list-item { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 12px; padding: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: var(--text-main); backdrop-filter: blur(5px); position: relative; overflow: visible; }
 .btn { border: none; border-radius: 8px; padding: 10px 16px; font-weight: 800; font-size: 12px; cursor: pointer; color: #fff; text-transform: uppercase; transition: transform 0.1s; position: relative; overflow: hidden; }
 .btn:active { transform: scale(0.95); }
@@ -263,27 +132,19 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
 .btn-disabled { background: #475569; color: #94a3b8; cursor: not-allowed; }
 .btn:disabled { opacity: 0.5; cursor: default; }
 .input-field { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--panel-border); background: rgba(0,0,0,0.2); color: var(--text-main); font-weight: 700; margin-bottom: 10px; font-size: 14px; text-transform: uppercase; }
-
-/* КАЗИНО */
 .case-container { display: flex; flex-direction: column; gap: 15px; padding: 20px; align-items: center; }
 .case-item { width: 100%; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; position: relative; overflow: visible; }
 .case-box { font-size: 64px; filter: drop-shadow(0 0 20px var(--accent-blue)); }
-
-/* ГАРАЖ */
 .garage-grid { display: flex; flex-direction: column; gap: 15px; padding: 20px; }
 .garage-card { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: visible; }
 .car-header { display: flex; justify-content: space-between; align-items: center; }
 .car-icon { font-size: 48px; filter: drop-shadow(0 0 10px var(--accent-blue)); }
 .car-plate-slot { background: rgba(0,0,0,0.4); border: 1px dashed var(--text-sub); border-radius: 8px; padding: 10px; text-align: center; font-weight: 800; color: var(--text-sub); cursor: pointer; }
 .car-plate-slot.installed { border-style: solid; border-color: var(--accent-blue); color: var(--text-main); background: rgba(0,122,255,0.1); }
-
-/* СЕТКА ТЕМ */
 .themes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; }
 .theme-card { border-radius: 12px; padding: 16px; cursor: pointer; border: 2px solid transparent; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100px; color: #fff; text-shadow: 0 1px 3px #000; position: relative; overflow: visible; }
 .theme-card.active { border-color: var(--accent-blue); box-shadow: 0 0 15px var(--accent-glow); }
 .theme-card.locked { opacity: 0.7; }
-
-/* МОДАЛКИ */
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 5000; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
 .modal-overlay.show { display: flex; animation: fadeIn 0.25s ease-out; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -294,12 +155,8 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
 .modal-sub { font-size: 13px; color: var(--text-sub); font-weight: 600; margin-bottom: 18px; }
 .modal-reward { background: rgba(0,122,255,0.15); border: 1px solid var(--accent-blue); border-radius: 14px; padding: 14px; font-size: 18px; font-weight: 900; color: var(--text-main); margin-bottom: 18px; font-family: 'Orbitron'; }
 .modal-btn { width: 100%; background: var(--accent-blue); color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 15px var(--accent-glow); position: relative; overflow: hidden; }
-
-/* ТОСТ */
 .toast { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: #fff; color: #000; padding: 12px 24px; border-radius: 30px; font-size: 13px; font-weight: 800; z-index: 10000; transition: top 0.3s; max-width: 90vw; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 .toast.show { top: 40px; }
-
-/* ПЛАШКА РАЗРАБОТЧИКОВ */
 .credits { text-align: center; color: var(--text-sub); font-size: 11px; font-weight: 700; margin-top: 30px; line-height: 1.6; }
 .credits b { color: var(--accent-blue); }
 </style>
@@ -309,16 +166,12 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
 <canvas id="snow-canvas"></canvas>
 
 <div id="app">
-  <!-- ГИРЛЯНДА -->
   <div class="garland-wrap">
     <svg viewBox="0 0 430 140" preserveAspectRatio="none">
       <defs>
         <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="3.5" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>
       <path d="M -10 20 Q 215 110 440 20" fill="none" stroke="#1a1a1a" stroke-width="2"/>
@@ -425,43 +278,36 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
     </div>
   </div>
 
-  <!-- КАЗИНО -->
   <div id="scr-cases" class="screen">
     <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('cases')">←</button><span>Казино</span></div>
     <div class="case-container" id="cases-list"></div>
   </div>
 
-  <!-- ГАРАЖ -->
   <div id="scr-garage" class="screen">
     <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('garage')">←</button><span>Гараж</span></div>
     <div class="garage-grid" id="garage-list"></div>
   </div>
 
-  <!-- КОЛЛЕКЦИЯ -->
   <div id="scr-inventory" class="screen">
     <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('inventory')">←</button><span>Коллекция</span></div>
     <div id="inv-list" style="padding:20px;"></div>
   </div>
 
-  <!-- СЕЙФ -->
   <div id="scr-safe" class="screen">
     <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('safe')">←</button><span>Сейф</span></div>
     <div id="safe-list" style="padding:20px;"></div>
   </div>
 
-  <!-- ТЕМЫ -->
   <div id="scr-themes" class="screen">
     <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('themes')">←</button><span>Темы</span></div>
     <div class="themes-grid" id="themes-list"></div>
   </div>
 
-  <!-- УЛУЧШЕНИЯ -->
   <div id="scr-upgrades" class="screen">
     <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('upgrades')">←</button><span>Улучшения</span></div>
     <div id="upgrades-list" style="padding:20px;"></div>
   </div>
 
-  <!-- ЗАДАНИЯ -->
   <div id="scr-tasks" class="screen">
     <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('tasks')">←</button><span>Задания</span></div>
     <div id="tasks-list" style="padding:20px;"></div>
@@ -474,6 +320,11 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
       <div style="font-weight:800; margin-bottom:10px;">Промокод</div>
       <input type="text" id="promo-input" class="input-field" placeholder="ВВЕДИ КОД">
       <button onclick="Settings.promo()" class="btn btn-blue" style="width:100%; margin-bottom:20px;">Активировать</button>
+
+      <div id="admin-trigger" style="display:none; margin-bottom:20px;">
+        <div style="font-weight:800; margin-bottom:10px; color:var(--gold);">🛠 Админ-панель</div>
+        <button onclick="UI.open('admin')" class="btn btn-gold" style="width:100%;">Открыть админку</button>
+      </div>
       
       <div style="font-weight:800; margin-bottom:10px;">Установка</div>
       <button onclick="Settings.installPWA()" class="btn btn-green" style="width:100%; margin-bottom:20px;">📲 Установить на телефон</button>
@@ -497,9 +348,53 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
     </div>
   </div>
 
+  <!-- АДМИНКА -->
+  <div id="scr-admin" class="screen">
+    <div class="scr-head snowcap snow-label"><button class="icon-btn" onclick="UI.close('admin')">←</button><span>🛠 Админ-панель</span></div>
+    <div style="padding:20px;">
+      <div class="list-item snowcap" style="flex-direction:column; align-items:stretch; gap:10px;">
+        <b>💰 Деньги</b>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+          <button class="btn btn-blue" onclick="Admin.addMoney(1000000)">+1M</button>
+          <button class="btn btn-blue" onclick="Admin.addMoney(10000000)">+10M</button>
+          <button class="btn btn-blue" onclick="Admin.addMoney(100000000)">+100M</button>
+        </div>
+      </div>
+
+      <div class="list-item snowcap" style="flex-direction:column; align-items:stretch; gap:10px;">
+        <b>💎 BTC</b>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="btn btn-gold" onclick="Admin.addBtc(10)">+10 ₿</button>
+          <button class="btn btn-gold" onclick="Admin.addBtc(100)">+100 ₿</button>
+        </div>
+      </div>
+
+      <div class="list-item snowcap" style="flex-direction:column; align-items:stretch; gap:10px;">
+        <b>📦 Инвентарь и коллекция</b>
+        <button class="btn btn-blue" onclick="Admin.fillInventory()">Заполнить инвентарь (10 номеров)</button>
+        <button class="btn btn-green" onclick="Admin.openAllThemes()">Открыть все темы</button>
+        <button class="btn btn-green" onclick="Admin.maxBoosts()">Максимальные бусты</button>
+        <button class="btn btn-blue" onclick="Admin.giveAllCars()">Выдать все машины</button>
+        <button class="btn btn-red" onclick="Admin.clearInventory()">Очистить инвентарь</button>
+        <button class="btn btn-red" onclick="Admin.clearSafe()">Очистить сейф</button>
+      </div>
+
+      <div class="list-item snowcap" style="flex-direction:column; align-items:stretch; gap:10px;">
+        <b>🎲 Принудительный спин</b>
+        <button class="btn btn-blue" onclick="Admin.spawnRare(6)">Легендарный номер</button>
+        <button class="btn btn-gold" onclick="Admin.spawnRare(8)">Божественный номер</button>
+      </div>
+
+      <div class="list-item snowcap" style="flex-direction:column; align-items:stretch; gap:10px;">
+        <b>⚙️ Служебное</b>
+        <button class="btn btn-green" onclick="Admin.maxInvLvl()">Макс. слоты инвентаря</button>
+        <button class="btn btn-red" onclick="Admin.fullReset()">Полный сброс</button>
+      </div>
+    </div>
+  </div>
+
 </div>
 
-<!-- МОДАЛКА ВЫБОРА НОМЕРА ДЛЯ МАШИНЫ -->
 <div class="modal-overlay" id="plate-select-modal">
   <div class="modal-card snowcap">
     <div class="modal-title" style="margin-bottom:15px;">Выбери номер для машины</div>
@@ -508,7 +403,6 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
   </div>
 </div>
 
-<!-- МОДАЛКА РЕЗУЛЬТАТА -->
 <div class="modal-overlay" id="result-modal">
   <div class="modal-card snowcap">
     <div class="modal-title" id="res-title">Результат</div>
@@ -523,7 +417,7 @@ body.theme-light .menu-card-title { background: linear-gradient(0deg, rgba(255,2
 <script>
 'use strict';
 
-const CFG = { COST: 5000, START: 500000, KEY: 'nomerix_v58' };
+const CFG = { COST: 5000, START: 500000, KEY: 'nomerix_v58', ADMIN_CODE: 'MorozImmka' };
 
 const RARITIES = [
   { lvl:1, name:'МУСОР',        color:'#475569', chance:14.0, min:500,       max:5000 },
@@ -651,7 +545,6 @@ function genPlate(rarity) {
   return genRu(tier);
 }
 
-/* Форматирование текста номера: буквы в .letter, цифры в .digit */
 function formatReelText(text) {
   const parts = text.split(' ');
   return parts.map(p => {
@@ -675,6 +568,7 @@ const DEFAULT_STATE = {
   theme: 'dark',
   unlockedThemes: ['dark'],
   invLvl: 0,
+  adminUnlocked: false,
   tasks: { spins: 0, sales: 0, claimed: false, lastReset: new Date().toDateString() }
 };
 
@@ -693,7 +587,7 @@ function loadGame() {
 }
 
 /* ============================================================
-   UI И НАВИГАЦИЯ
+   UI
    ============================================================ */
 const UI = {
   open(id) {
@@ -1170,6 +1064,14 @@ const Settings = {
     else if (val === 'MOROZ') { State.money += 500000; showToast('✅ +500K ₽'); }
     else if (val === 'ZIMA') { State.money += 300000; State.bitcoin += 10; showToast('✅ +300K ₽, +10 ₿'); }
     else if (val === 'GITHUB') { State.bitcoin += 20; showToast('✅ +20 ₿'); }
+    else if (val === CFG.ADMIN_CODE.toUpperCase()) {
+      State.adminUnlocked = true;
+      $('admin-trigger').style.display = 'block';
+      showToast('🛠 Админ-панель разблокирована!');
+      saveGame();
+      $('promo-input').value = '';
+      return;
+    }
     else return showToast('❌ Неверный промокод');
     $('promo-input').value = '';
     UI.update(); saveGame();
@@ -1183,6 +1085,62 @@ const Settings = {
   },
   reset() {
     if (confirm('Точно сбросить весь прогресс?')) {
+      localStorage.removeItem(CFG.KEY);
+      location.reload();
+    }
+  }
+};
+
+/* ============================================================
+   АДМИНКА
+   ============================================================ */
+const Admin = {
+  addMoney(n) { State.money += n; UI.update(); saveGame(); showToast(`✅ +${fmtRub(n)}`); },
+  addBtc(n) { State.bitcoin += n; UI.update(); saveGame(); showToast(`✅ +${n} ₿`); },
+  fillInventory() {
+    const max = INVENTORY_SLOTS[State.invLvl].limit;
+    let added = 0;
+    for (let i=0; i<10; i++) {
+      if (State.inventory.length >= max) break;
+      const r = RARITIES[3 + rnd(5)];
+      const gen = genPlate(r);
+      const price = rnd(r.max - r.min) + r.min;
+      State.inventory.push({ id: uid(), plate: gen.text, region: gen.region, price, color: r.color, type: gen.type });
+      added++;
+    }
+    saveGame(); showToast(`✅ Добавлено ${added} номеров`);
+  },
+  openAllThemes() {
+    State.unlockedThemes = THEMES.map(t => t.id);
+    saveGame(); UI.renderThemes(); showToast('✅ Все темы открыты');
+  },
+  maxBoosts() {
+    BOOSTS.forEach(b => State.boosts[b.id] = b.maxLvl);
+    saveGame(); UI.renderUpgrades(); showToast('✅ Все бусты на максимуме');
+  },
+  maxInvLvl() {
+    State.invLvl = INVENTORY_SLOTS.length - 1;
+    saveGame(); UI.renderUpgrades(); showToast(`✅ Инвентарь: ${INVENTORY_SLOTS[State.invLvl].limit} мест`);
+  },
+  giveAllCars() {
+    CARS.forEach(car => {
+      if (!State.garage.find(c => c.carId === car.id)) {
+        State.garage.push({ carId: car.id, name: car.name, icon: car.icon, plate: null, region: null, totalPrice: car.price, plateColor: null, plateType: null, platePrice: 0 });
+      }
+    });
+    saveGame(); UI.renderGarage(); showToast('✅ Все машины выданы');
+  },
+  clearInventory() { State.inventory = []; UI.renderInventory(); saveGame(); showToast('✅ Инвентарь очищен'); },
+  clearSafe() { State.safe = []; UI.renderSafe(); saveGame(); showToast('✅ Сейф очищен'); },
+  spawnRare(lvl) {
+    const r = RARITIES[Math.max(0, Math.min(RARITIES.length - 1, lvl - 1))];
+    const gen = genPlate(r);
+    const price = rnd(r.max - r.min) + r.min;
+    State.inventory.push({ id: uid(), plate: gen.text, region: gen.region, price, color: r.color, type: gen.type });
+    saveGame(); UI.renderInventory(); showToast(`✅ Выдан ${r.name}: ${gen.text}`);
+  },
+  fullReset() {
+    if (confirm('Полный сброс? Всё удалится, включая разблокировку админки.')) {
       localStorage.removeItem(CFG.KEY);
       location.reload();
     }
@@ -1218,7 +1176,7 @@ function initGarland() {
 }
 
 /* ============================================================
-   СНЕГОПАД НА ФОНЕ
+   СНЕГОПАД
    ============================================================ */
 function initSnow() {
   const canvas = $('snow-canvas');
@@ -1276,6 +1234,9 @@ function initGame() {
   $('region').textContent = "77";
   initGarland();
   initSnow();
+  if (State.adminUnlocked) {
+    $('admin-trigger').style.display = 'block';
+  }
 }
 
 window.addEventListener('load', () => { setTimeout(initGame, 100); });
